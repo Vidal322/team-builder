@@ -1,0 +1,22 @@
+# misc
+.DS_Store
+*.pem
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# python / qt desktop app
+desktop/.venv/
+__pycache__/
+*.py[cod]
+desktop/build/
+desktop/dist/
+*.spec
+
+# app data / exports — never commit real participant data
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+*.csv
+!sample_participants.csv
