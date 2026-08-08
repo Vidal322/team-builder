@@ -15,6 +15,23 @@ python3 -m venv .venv
 `./run.sh --database /path/to/other.db` opens a different database, which is
 handy for trying things out without touching your real camps.
 
+### The icon in the taskbar (Linux)
+
+```bash
+./install-desktop.sh
+```
+
+This puts a desktop entry in `~/.local/share/applications`, which is what gives
+the app its name and its icon in the applications list and the dock.
+
+A Linux shell does not take the taskbar icon from the running window: GNOME reads
+the window's app id (Wayland) or `WM_CLASS` (X11), finds the `.desktop` file that
+claims it and draws *that* file's `Icon=`. Without the entry the window is simply
+unrecognised and gets the generic placeholder — `main.install_icon` can load
+`assets/icon.png` perfectly and it changes nothing. The entry points at this
+checkout, so re-run the script if you move it. Windows and macOS need none of
+this; they use the icon Qt sets.
+
 ## Tests
 
 ```bash
@@ -405,7 +422,9 @@ finds it there via `sys._MEIPASS`. On Windows the separator is `;`, not `:`.
 
 `--icon` only sets the icon baked into the executable (Windows `.exe`, macOS
 `.app`); the icon the running window shows comes from `assets/icon.png`, which
-`main.install_icon` loads at startup on every platform.
+`main.install_icon` loads at startup on every platform. On Linux the taskbar
+reads neither — it needs the desktop entry, so a bundle wants one too, with
+`Exec=` pointing at the built binary instead of `run.sh`.
 
 The bundle lands in `dist/GeradorDeEquipas/`. Build on each OS you want to ship
 to — PyInstaller does not cross-compile.

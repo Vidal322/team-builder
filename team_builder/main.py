@@ -16,6 +16,11 @@ from .widgets.main_window import MainWindow
 
 ICON_NAME = "icon.png"
 
+# Must match the basename of the installed desktop entry (see install-desktop.sh):
+# it is what a Wayland compositor reads as the window's app id, and how the shell
+# finds the entry — and therefore the icon — for the running window.
+DESKTOP_FILE_NAME = "apcc-gerador-equipas"
+
 # European Portuguese first, Brazilian as a fallback: without one of these, Qt's
 # own dialog buttons ("Save", "Cancel", …) stay in English inside a Portuguese UI.
 TRANSLATIONS = ("qtbase_pt_PT", "qt_pt_PT", "qtbase_pt_BR", "qt_pt_BR")
@@ -34,9 +39,15 @@ def install_translations(app: QApplication) -> str | None:
 
 
 def install_icon(app: QApplication) -> None:
-    """Sets the window/taskbar icon. Set on the application rather than on each
-    window so dialogs inherit it too; a missing file leaves Qt's default in
-    place instead of blanking the icon."""
+    """Sets the window icon. Set on the application rather than on each window so
+    dialogs inherit it too; a missing file leaves Qt's default in place instead of
+    blanking the icon.
+
+    This is not what a Linux taskbar shows. GNOME (and every other shell that
+    follows the desktop-entry spec) identifies a window by its app id / WM_CLASS,
+    looks the matching `.desktop` file up and draws *its* `Icon=` — so the taskbar
+    icon comes from `install-desktop.sh`, not from here. Windows and macOS do use
+    this one, as do the WMs that read `_NET_WM_ICON`."""
     icon = QIcon(str(asset_path(ICON_NAME)))
     if not icon.isNull():
         app.setWindowIcon(icon)
@@ -53,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
 
     app = QApplication([sys.argv[0], *qt_arguments])
     app.setApplicationName("APCC Gerador de Equipas")
+    app.setDesktopFileName(DESKTOP_FILE_NAME)
     install_icon(app)
     install_translations(app)
     apply_theme(app)

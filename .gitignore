@@ -6,7 +6,7 @@
 .env*
 
 # python / qt desktop app
-desktop/.venv/
+.venv
 __pycache__/
 *.py[cod]
 desktop/build/
